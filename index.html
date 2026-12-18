@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محمد عطية — السيرة الذاتية التفاعلية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a31;
+      --surface-2: #182240;
+      --text: #eef2ff;
+      --muted: #a6b2d6;
+      --accent: #38bdf8;
+      --accent-2: #f59e0b;
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 18px;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Cairo", sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 70px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(24, 34, 64, 0.95), rgba(18, 26, 49, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    .avatar-box {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      overflow: hidden;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: zoom-in;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.22);
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .fallback-icon {
+      font-size: 3rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .is-broken img {
+      display: none;
+    }
+
+    .is-broken .fallback-icon {
+      display: flex;
+    }
+
+    .hero-title {
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin-bottom: 12px;
+    }
+
+    .hero-bio {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #bae6fd;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    /* Section Headings */
+    .section {
+      margin-bottom: 42px;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      gap: 20px;
+    }
+
+    .timeline-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 22px;
+      align-items: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .timeline-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .media-frame {
+      width: 100%;
+      height: 165px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .media-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .period {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .role-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .company-name {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+    }
+
+    .role-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Certificate Card */
+    .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .cert-frame {
+      width: 100%;
+      height: 200px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+    }
+
+    .cert-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cert-meta {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .cert-code {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 15, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 9999;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      max-width: 920px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      text-align: center;
+      position: relative;
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 75vh;
+      border-radius: 14px;
+      object-fit: contain;
+      display: inline-block;
+    }
+
+    .lightbox-caption {
+      margin-top: 12px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+        padding: 24px;
+      }
+
+      .badges {
+        justify-content: center;
+      }
+
+      .timeline-card,
+      .cert-card {
+        grid-template-columns: 1fr;
+      }
+
+      .media-frame,
+      .cert-frame {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="avatar-box" id="profileBox" data-src="images/profile.jpg" data-caption="محمد عطية — الصورة الشخصية" title="اضغط للتكبير">
+        <img src="images/profile.jpg" alt="الصورة الشخصية لمحمد عطية" />
+        <span class="fallback-icon" aria-hidden="true">👤</span>
+      </div>
+
+      <div>
+        <h1 class="hero-title">محمد عطية</h1>
+        <p class="hero-subtitle">إدارة وتشغيل • مبيعات الإضاءة والأنظمة الكهربائية • متابعة وتطوير رقمي</p>
+        <p class="hero-bio">
+          خبرة عملية متنوعة تمتد لأكثر من عشرين عاماً بين تجارة الأدوات الكهربائية والإضاءة، والإشراف الأمني وأنظمة المراقبة، وإدارة وتشغيل الفروع والمطاعم، وصولاً إلى مبيعات الإضاءة الحديثة في الكويت.
+        </p>
+        <div class="badges">
+          <span class="badge">الكويت • مصر</span>
+          <span class="badge">مبيعات الإضاءة والكهرباء</span>
+          <span class="badge">إدارة وتشغيل الميدان</span>
+          <span class="badge">أنظمة ومراقبة</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Career Timeline -->
+    <section class="section">
+      <h2 class="section-title">الخط الزمني للمسيرة المهنية</h2>
+      <div class="timeline">
+        <!-- Stage 1 -->
+        <article class="timeline-card">
+          <div class="media-frame" data-src="images/timeline-1.jpg" data-caption="سوق الكهرباء بالعتبة (2003 – 2011)" title="اضغط للتكبير">
+            <img src="images/timeline-1.jpg" alt="سوق الكهرباء بالعتبة" />
+            <span class="fallback-icon" aria-hidden="true">⚡</span>
+          </div>
+          <div>
+            <span class="period">2003 – 2011</span>
+            <h3 class="role-title">العمل في سوق الكهرباء والإنارة</h3>
+            <p class="company-name">سوق العتبة — القاهرة</p>
+            <p class="role-desc">
+              بداية الخبرة التجارية والميدانية في مجال الكابلات والأسلاك والقواطع والمفاتيح ووحدات الإنارة والتعامل المباشر مع العملاء والموردين.
+            </p>
+          </div>
+        </article>
+
+        <!-- Stage 2 -->
+        <article class="timeline-card">
+          <div class="media-frame" data-src="images/timeline-2.jpg" data-caption="مشرف أمن — شركة الإنماء العقارية (2011 – 2012)" title="اضغط للتكبير">
+            <img src="images/timeline-2.jpg" alt="مشرف أمن شركة الإنماء العقارية" />
+            <span class="fallback-icon" aria-hidden="true">🛡️</span>
+          </div>
+          <div>
+            <span class="period">2011 – 2012</span>
+            <h3 class="role-title">مشرف أمن</h3>
+            <p class="company-name">شركة الإنماء العقارية — الكويت</p>
+            <p class="role-desc">
+              الإشراف الميداني وتنظيم الورديات ومتابعة إجراءات السلامة وتأمين المنشآت والمداخل والالتزام باللوائح التشغيلية.
+            </p>
+          </div>
+        </article>
+
+        <!-- Stage 3 -->
+        <article class="timeline-card">
+          <div class="media-frame" data-src="images/timeline-3.jpg" data-caption="فني مساعد كاميرات مراقبة وأنظمة — شركة برنس فلس (2012 – 2013)" title="اضغط للتكبير">
+            <img src="images/timeline-3.jpg" alt="فني مساعد كاميرات مراقبة وأنظمة" />
+            <span class="fallback-icon" aria-hidden="true">📹</span>
+          </div>
+          <div>
+            <span class="period">2012 – 2013</span>
+            <h3 class="role-title">فني مساعد كاميرات مراقبة وأنظمة</h3>
+            <p class="company-name">شركة برنس فلس</p>
+            <p class="role-desc">
+              المشاركة في تمديد الكابلات وتركيب كاميرات المراقبة واختبار التوصيلات ومتابعة جاهزية الأنظمة الأمنية.
+            </p>
+          </div>
+        </article>
+
+        <!-- Stage 4 -->
+        <article class="timeline-card">
+          <div class="media-frame" data-src="images/timeline-4.jpg" data-caption="مسؤول فرع ومشرف تشغيل — شركة مطاعم الفخار (2013 – 2025)" title="اضغط للتكبير">
+            <img src="images/timeline-4.jpg" alt="مسؤول فرع ومشرف تشغيل مطاعم الفخار" />
+            <span class="fallback-icon" aria-hidden="true">🍽️</span>
+          </div>
+          <div>
+            <span class="period">2013 – 2025</span>
+            <h3 class="role-title">مسؤول فرع ومشرف تشغيل</h3>
+            <p class="company-name">شركة مطاعم الفخار</p>
+            <p class="role-desc">
+              إدارة العمليات اليومية للفرع، ومتابعة الكاشير ونقاط البيع والمخزون وتكاليف التشغيل وجودة الخدمة وضبط سير العمل.
+            </p>
+          </div>
+        </article>
+
+        <!-- Stage 5 -->
+        <article class="timeline-card">
+          <div class="media-frame" data-src="images/timeline-5.jpg" data-caption="بائع معرض إضاءة حديثة — فينيسيا للإضاءة الحديثة، الكويت (2026 – حتى الآن)" title="اضغط للتكبير">
+            <img src="images/timeline-5.jpg" alt="سوق أضواء فينيسيا المركزي" />
+            <span class="fallback-icon" aria-hidden="true">💡</span>
+          </div>
+          <div>
+            <span class="period">2026 – حتى الآن</span>
+            <h3 class="role-title">بائع معرض إضاءة حديثة</h3>
+            <p class="company-name">فينيسيا للإضاءة الحديثة — الكويت</p>
+            <p class="role-desc">
+              استقبال العملاء وتقديم الاستشارات لاختيار وحدات الإضاءة والنجف والتصاميم الحديثة وتنفيذ المبيعات ومتابعة العروض.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education & Certificates -->
+    <section class="section">
+      <h2 class="section-title">التعليم والشهادات</h2>
+      <div class="cert-card">
+        <div>
+          <span class="period">شهادة معتمدة</span>
+          <h3 class="role-title">Web Development Challenger Track</h3>
+          <p class="company-name">مبادرة Egypt FWD</p>
+          <p class="cert-meta">
+            إتمام المسار التحدي لتطوير الويب واكتساب أساسيات بناء وتنظيم صفحات ومواقع الويب الحديثة.
+          </p>
+          <div class="cert-code">رمز التحقق: MHN2X9G3</div>
+        </div>
+
+        <div class="cert-frame" data-src="images/certificate.jpg" data-caption="شهادة Egypt FWD — Web Development Challenger Track" title="اضغط للتكبير">
+          <img src="images/certificate.jpg" alt="شهادة Egypt FWD" />
+          <span class="fallback-icon" aria-hidden="true">📜</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="معاينة الصورة">
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="إغلاق">&times;</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script>
+    // إظهار الأيقونة البديلة تلقائياً عند تعذر تحميل أي صورة
+    document.querySelectorAll("img").forEach((img) => {
+      img.addEventListener("error", () => {
+        const parent = img.parentElement;
+        if (parent) {
+          parent.classList.add("is-broken");
+          parent.style.cursor = "default";
+        }
+      });
+    });
+
+    // تشغيل نافذة التكبير (Lightbox) للصور المحملة فقط
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    document.querySelectorAll("[data-src]").forEach((box) => {
+      box.addEventListener("click", () => {
+        if (box.classList.contains("is-broken")) return;
+        const src = box.getAttribute("data-src");
+        const caption = box.getAttribute("data-caption") || "";
+        lightboxImg.src = src;
+        lightboxImg.alt = caption;
+        lightboxCaption.textContent = caption;
+        lightbox.classList.add("open");
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightboxImg.src = "";
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightbox.classList.contains("open")) {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
