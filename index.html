@@ -1,555 +1,236 @@
+<!-- Path: portfolio.html -->
+<!-- [ملف جديد] -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>محمد عطية — السيرة الذاتية التفاعلية</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #0b1020;
-      --surface: #121a31;
-      --surface-2: #182240;
-      --text: #eef2ff;
-      --muted: #a6b2d6;
-      --accent: #38bdf8;
-      --accent-2: #f59e0b;
-      --border: rgba(255, 255, 255, 0.1);
-      --radius: 18px;
-      --shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: "Cairo", sans-serif;
-      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 52%);
-      color: var(--text);
-      line-height: 1.75;
-      min-height: 100vh;
-    }
-
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 28px 20px 70px;
-    }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, rgba(24, 34, 64, 0.95), rgba(18, 26, 49, 0.92));
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 32px;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 28px;
-      align-items: center;
-      margin-bottom: 36px;
-    }
-
-    .avatar-box {
-      width: 148px;
-      height: 148px;
-      border-radius: 50%;
-      border: 3px solid var(--accent);
-      overflow: hidden;
-      background: var(--surface-2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      cursor: zoom-in;
-      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.22);
-    }
-
-    .avatar-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      display: block;
-    }
-
-    .fallback-icon {
-      font-size: 3rem;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-    }
-
-    .is-broken img {
-      display: none;
-    }
-
-    .is-broken .fallback-icon {
-      display: flex;
-    }
-
-    .hero-title {
-      font-size: clamp(1.6rem, 3vw, 2.35rem);
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .hero-subtitle {
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 1.08rem;
-      margin-bottom: 12px;
-    }
-
-    .hero-bio {
-      color: var(--muted);
-      font-size: 0.98rem;
-      margin-bottom: 18px;
-    }
-
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .badge {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      color: #bae6fd;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-
-    /* Section Headings */
-    .section {
-      margin-bottom: 42px;
-    }
-
-    .section-title {
-      font-size: 1.45rem;
-      font-weight: 800;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .section-title::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    /* Timeline */
-    .timeline {
-      display: grid;
-      gap: 20px;
-    }
-
-    .timeline-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 22px;
-      align-items: center;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .timeline-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(56, 189, 248, 0.45);
-    }
-
-    .media-frame {
-      width: 100%;
-      height: 165px;
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: zoom-in;
-      position: relative;
-    }
-
-    .media-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.25s ease;
-    }
-
-    .media-frame:hover img {
-      transform: scale(1.03);
-    }
-
-    .period {
-      display: inline-block;
-      background: rgba(245, 158, 11, 0.14);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      padding: 3px 12px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .role-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .company-name {
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.98rem;
-      margin-bottom: 10px;
-    }
-
-    .role-desc {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    /* Certificate Card */
-    .cert-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1fr 300px;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .cert-frame {
-      width: 100%;
-      height: 200px;
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: zoom-in;
-    }
-
-    .cert-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .cert-meta {
-      margin-top: 10px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .cert-code {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 6px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px dashed rgba(255, 255, 255, 0.22);
-      font-size: 0.88rem;
-      color: #e2e8f0;
-    }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 7, 15, 0.88);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      z-index: 9999;
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lightbox-content {
-      max-width: 920px;
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      text-align: center;
-      position: relative;
-    }
-
-    .lightbox-content img {
-      max-width: 100%;
-      max-height: 75vh;
-      border-radius: 14px;
-      object-fit: contain;
-      display: inline-block;
-    }
-
-    .lightbox-caption {
-      margin-top: 12px;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 1rem;
-    }
-
-    .lightbox-close {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.9);
-      color: #fff;
-      font-size: 1.2rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    @media (max-width: 780px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-        justify-items: center;
-        padding: 24px;
-      }
-
-      .badges {
-        justify-content: center;
-      }
-
-      .timeline-card,
-      .cert-card {
-        grid-template-columns: 1fr;
-      }
-
-      .media-frame,
-      .cert-frame {
-        height: 200px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>محمد عطية | Mohammed Atiaa</title>
+<meta name="claude:search" content="Bilingual Arabic/English interactive CV and portfolio landing page for a lighting sales specialist and operations supervisor in Kuwait. Features a filterable career timeline from 2003, certifications, skills cards, animated counters and a contact form. Navy and gold design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B192C;--navy2:#10243E;--navy3:#173154;--gold:#D4AF37;--gold2:#E5C158;--text:#EDF2F8;--muted:#A9B7CB;--radius:18px;--shadow:0 10px 30px rgba(0,0,0,.35);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--navy)}
+body{font-family:'Cairo',sans-serif;background:var(--navy);color:var(--text);line-height:1.8;overflow-x:hidden}
+html[lang=en] body{font-family:'Plus Jakarta Sans',sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}ul{list-style:none}
+.container{width:min(1140px,92%);margin-inline:auto}.narrow{width:min(760px,92%)}
+#progress{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:200}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:100;display:flex;align-items:center;justify-content:space-between;padding:.7rem 4%;background:rgba(11,25,44,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(212,175,55,.2)}
+.brand{font-weight:800;font-size:1.4rem;color:var(--gold)}.brand span{color:var(--text)}
+.links{display:flex;gap:1.4rem}.links a{color:var(--muted);font-weight:600;font-size:.95rem;transition:.25s}.links a:hover{color:var(--gold)}
+.nav-actions{display:flex;gap:.5rem}
+.lang,.menu{background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:10px;padding:.3rem .8rem;cursor:pointer;font:inherit;font-weight:700;transition:.25s}
+.lang:hover{background:var(--gold);color:var(--navy)}.menu{display:none}
+.btn{display:inline-block;border:1.5px solid var(--gold);padding:.7rem 1.4rem;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;transition:.25s;text-align:center;color:var(--gold);background:transparent}
+.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(212,175,55,.25)}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+.hero{padding:4rem 0 3rem;background:radial-gradient(circle at 80% 10%,var(--navy3),var(--navy) 60%)}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:2.5rem;align-items:center}
+.eyebrow{color:var(--gold);font-weight:700}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.3;margin:.4rem 0;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h2{font-size:clamp(1rem,2.2vw,1.3rem);font-weight:600;margin-bottom:1rem}
+.lead{color:var(--muted);font-size:1.05rem}
+.hero-photo{display:flex;justify-content:center}
+.img-box{display:flex;align-items:center;justify-content:center;border-radius:14px;aspect-ratio:16/9;background:linear-gradient(135deg,var(--navy2),var(--navy3));border:1px dashed rgba(212,175,55,.4);margin-bottom:1rem;font-size:2.6rem}
+.img-box.round{width:min(280px,70vw);aspect-ratio:1;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 0 8px rgba(212,175,55,.12),var(--shadow);font-size:5rem;margin:0}
+.stats{padding:2rem 0;background:var(--navy2);border-block:1px solid rgba(212,175,55,.2)}
+.stat{text-align:center;padding:1rem}.stat b{display:block;font-size:2.8rem;color:var(--gold);line-height:1.1}.stat span{color:var(--muted)}
+.section{padding:4.5rem 0}.section.alt{background:var(--navy2)}
+.title{font-size:clamp(1.6rem,3.5vw,2.3rem);text-align:center;color:var(--gold);margin-bottom:.6rem}
+.title::after{content:"";display:block;width:70px;height:3px;background:var(--gold);margin:.5rem auto 0;border-radius:3px}
+.sub{text-align:center;color:var(--muted);margin-bottom:1.5rem}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:2rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1rem}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2rem}
+.card{background:linear-gradient(160deg,var(--navy2),var(--navy));border:1px solid rgba(212,175,55,.22);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow);transition:.3s}
+.alt .card{background:var(--navy)}.card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.card h3{color:var(--gold2);margin-bottom:.5rem}.card p{color:var(--muted)}
+.icon{font-size:2rem;margin-bottom:.5rem}.mini{text-align:center}
+.meta{margin:.8rem 0;color:var(--muted)}.meta b{color:var(--text)}
+code{background:rgba(212,175,55,.15);color:var(--gold2);padding:.1rem .5rem;border-radius:6px;font-family:monospace;direction:ltr;display:inline-block}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.badges span{background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.35);padding:.25rem .8rem;border-radius:999px;font-size:.88rem;transition:.25s}
+.badges span:hover{background:var(--gold);color:var(--navy);transform:scale(1.05)}
+.filters,.quick{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin:1rem 0 2rem}
+.chip{background:transparent;border:1px solid rgba(212,175,55,.5);color:var(--text);padding:.45rem 1.1rem;border-radius:999px;cursor:pointer;font:inherit;font-weight:600;transition:.25s}
+.chip:hover,.chip.active{background:var(--gold);color:var(--navy)}
+.timeline{position:relative;max-width:820px;margin:0 auto}
+.timeline::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:14px;width:3px;background:linear-gradient(var(--gold),rgba(212,175,55,.1))}
+.t-item{position:relative;padding-inline-start:48px;margin-bottom:1.8rem}.t-item.hide{display:none}
+.t-dot{position:absolute;inset-inline-start:5px;top:1.6rem;width:21px;height:21px;border-radius:50%;background:var(--navy);border:4px solid var(--gold);box-shadow:0 0 0 5px rgba(212,175,55,.18)}
+.t-card{background:var(--navy2);border:1px solid rgba(212,175,55,.22);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow);transition:.3s}
+.t-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.date{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;padding:.1rem .8rem;border-radius:999px;font-size:.85rem}
+.t-card h3{margin:.5rem 0 .1rem;color:var(--gold2)}.place{font-weight:600;margin-bottom:.4rem}.t-card p:last-child{color:var(--muted)}
+.form{display:grid;gap:.8rem;background:var(--navy2);border:1px solid rgba(212,175,55,.25);border-radius:var(--radius);padding:1.5rem}
+.form input,.form textarea{width:100%;background:var(--navy);border:1px solid rgba(212,175,55,.3);color:var(--text);border-radius:12px;padding:.8rem 1rem;font:inherit;outline:none}
+.form input:focus,.form textarea:focus{border-color:var(--gold)}.form .cta{margin-top:0}
+.footer{text-align:center;padding:1.6rem;background:#071221;color:var(--muted);font-size:.9rem}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.grid3,.grid4{grid-template-columns:repeat(2,1fr)}.hero-grid{grid-template-columns:1fr;text-align:center}.hero .cta{justify-content:center}.hero-photo{order:-1}}
+@media(max-width:680px){.menu{display:inline-block}.links{position:absolute;top:100%;inset-inline:0;flex-direction:column;background:var(--navy);padding:1rem 5%;gap:.8rem;display:none;border-bottom:1px solid var(--gold)}.links.open{display:flex}.grid2,.grid3,.grid4{grid-template-columns:1fr}.section{padding:3rem 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+@media print{body{background:#fff;color:#000}.nav,#progress,.cta,.filters,.form,.quick,.stats,.img-box{display:none!important}.section,.alt,.hero{background:#fff;padding:1rem 0}.reveal{opacity:1!important;transform:none!important}.card,.t-card{background:#fff;border:1px solid #bbb;box-shadow:none;break-inside:avoid;color:#000}.hero h1{-webkit-text-fill-color:#0B192C}.title,h3{color:#0B192C!important}p,.lead,.sub,.meta{color:#222!important}.t-item.hide{display:block}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <!-- Hero Section -->
-    <header class="hero">
-      <div class="avatar-box" id="profileBox" data-src="images/profile.jpg" data-caption="محمد عطية — الصورة الشخصية" title="اضغط للتكبير">
-        <img src="images/profile.jpg" alt="الصورة الشخصية لمحمد عطية" />
-        <span class="fallback-icon" aria-hidden="true">👤</span>
-      </div>
-
-      <div>
-        <h1 class="hero-title">محمد عطية</h1>
-        <p class="hero-subtitle">إدارة وتشغيل • مبيعات الإضاءة والأنظمة الكهربائية • متابعة وتطوير رقمي</p>
-        <p class="hero-bio">
-          خبرة عملية متنوعة تمتد لأكثر من عشرين عاماً بين تجارة الأدوات الكهربائية والإضاءة، والإشراف الأمني وأنظمة المراقبة، وإدارة وتشغيل الفروع والمطاعم، وصولاً إلى مبيعات الإضاءة الحديثة في الكويت.
-        </p>
-        <div class="badges">
-          <span class="badge">الكويت • مصر</span>
-          <span class="badge">مبيعات الإضاءة والكهرباء</span>
-          <span class="badge">إدارة وتشغيل الميدان</span>
-          <span class="badge">أنظمة ومراقبة</span>
-        </div>
-      </div>
-    </header>
-
-    <!-- Career Timeline -->
-    <section class="section">
-      <h2 class="section-title">الخط الزمني للمسيرة المهنية</h2>
-      <div class="timeline">
-        <!-- Stage 1 -->
-        <article class="timeline-card">
-          <div class="media-frame" data-src="images/timeline-1.jpg" data-caption="سوق الكهرباء بالعتبة (2003 – 2011)" title="اضغط للتكبير">
-            <img src="images/timeline-1.jpg" alt="سوق الكهرباء بالعتبة" />
-            <span class="fallback-icon" aria-hidden="true">⚡</span>
-          </div>
-          <div>
-            <span class="period">2003 – 2011</span>
-            <h3 class="role-title">العمل في سوق الكهرباء والإنارة</h3>
-            <p class="company-name">سوق العتبة — القاهرة</p>
-            <p class="role-desc">
-              بداية الخبرة التجارية والميدانية في مجال الكابلات والأسلاك والقواطع والمفاتيح ووحدات الإنارة والتعامل المباشر مع العملاء والموردين.
-            </p>
-          </div>
-        </article>
-
-        <!-- Stage 2 -->
-        <article class="timeline-card">
-          <div class="media-frame" data-src="images/timeline-2.jpg" data-caption="مشرف أمن — شركة الإنماء العقارية (2011 – 2012)" title="اضغط للتكبير">
-            <img src="images/timeline-2.jpg" alt="مشرف أمن شركة الإنماء العقارية" />
-            <span class="fallback-icon" aria-hidden="true">🛡️</span>
-          </div>
-          <div>
-            <span class="period">2011 – 2012</span>
-            <h3 class="role-title">مشرف أمن</h3>
-            <p class="company-name">شركة الإنماء العقارية — الكويت</p>
-            <p class="role-desc">
-              الإشراف الميداني وتنظيم الورديات ومتابعة إجراءات السلامة وتأمين المنشآت والمداخل والالتزام باللوائح التشغيلية.
-            </p>
-          </div>
-        </article>
-
-        <!-- Stage 3 -->
-        <article class="timeline-card">
-          <div class="media-frame" data-src="images/timeline-3.jpg" data-caption="فني مساعد كاميرات مراقبة وأنظمة — شركة برنس فلس (2012 – 2013)" title="اضغط للتكبير">
-            <img src="images/timeline-3.jpg" alt="فني مساعد كاميرات مراقبة وأنظمة" />
-            <span class="fallback-icon" aria-hidden="true">📹</span>
-          </div>
-          <div>
-            <span class="period">2012 – 2013</span>
-            <h3 class="role-title">فني مساعد كاميرات مراقبة وأنظمة</h3>
-            <p class="company-name">شركة برنس فلس</p>
-            <p class="role-desc">
-              المشاركة في تمديد الكابلات وتركيب كاميرات المراقبة واختبار التوصيلات ومتابعة جاهزية الأنظمة الأمنية.
-            </p>
-          </div>
-        </article>
-
-        <!-- Stage 4 -->
-        <article class="timeline-card">
-          <div class="media-frame" data-src="images/timeline-4.jpg" data-caption="مسؤول فرع ومشرف تشغيل — شركة مطاعم الفخار (2013 – 2025)" title="اضغط للتكبير">
-            <img src="images/timeline-4.jpg" alt="مسؤول فرع ومشرف تشغيل مطاعم الفخار" />
-            <span class="fallback-icon" aria-hidden="true">🍽️</span>
-          </div>
-          <div>
-            <span class="period">2013 – 2025</span>
-            <h3 class="role-title">مسؤول فرع ومشرف تشغيل</h3>
-            <p class="company-name">شركة مطاعم الفخار</p>
-            <p class="role-desc">
-              إدارة العمليات اليومية للفرع، ومتابعة الكاشير ونقاط البيع والمخزون وتكاليف التشغيل وجودة الخدمة وضبط سير العمل.
-            </p>
-          </div>
-        </article>
-
-        <!-- Stage 5 -->
-        <article class="timeline-card">
-          <div class="media-frame" data-src="images/timeline-5.jpg" data-caption="بائع معرض إضاءة حديثة — فينيسيا للإضاءة الحديثة، الكويت (2026 – حتى الآن)" title="اضغط للتكبير">
-            <img src="images/timeline-5.jpg" alt="سوق أضواء فينيسيا المركزي" />
-            <span class="fallback-icon" aria-hidden="true">💡</span>
-          </div>
-          <div>
-            <span class="period">2026 – حتى الآن</span>
-            <h3 class="role-title">بائع معرض إضاءة حديثة</h3>
-            <p class="company-name">فينيسيا للإضاءة الحديثة — الكويت</p>
-            <p class="role-desc">
-              استقبال العملاء وتقديم الاستشارات لاختيار وحدات الإضاءة والنجف والتصاميم الحديثة وتنفيذ المبيعات ومتابعة العروض.
-            </p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Education & Certificates -->
-    <section class="section">
-      <h2 class="section-title">التعليم والشهادات</h2>
-      <div class="cert-card">
-        <div>
-          <span class="period">شهادة معتمدة</span>
-          <h3 class="role-title">Web Development Challenger Track</h3>
-          <p class="company-name">مبادرة Egypt FWD</p>
-          <p class="cert-meta">
-            إتمام المسار التحدي لتطوير الويب واكتساب أساسيات بناء وتنظيم صفحات ومواقع الويب الحديثة.
-          </p>
-          <div class="cert-code">رمز التحقق: MHN2X9G3</div>
-        </div>
-
-        <div class="cert-frame" data-src="images/certificate.jpg" data-caption="شهادة Egypt FWD — Web Development Challenger Track" title="اضغط للتكبير">
-          <img src="images/certificate.jpg" alt="شهادة Egypt FWD" />
-          <span class="fallback-icon" aria-hidden="true">📜</span>
-        </div>
-      </div>
-    </section>
+<div id="progress"></div>
+<header class="nav">
+  <a href="#home" class="brand">M<span>A</span></a>
+  <nav class="links" id="links">
+    <a href="#timeline" data-i18n="nav_journey"></a><a href="#education" data-i18n="nav_edu"></a><a href="#skills" data-i18n="nav_skills"></a><a href="#why" data-i18n="nav_why"></a><a href="#contact" data-i18n="nav_contact"></a>
+  </nav>
+  <div class="nav-actions"><button id="langBtn" class="lang" aria-label="Language">EN</button><button id="menuBtn" class="menu" aria-label="Menu">☰</button></div>
+</header>
+<main>
+<section id="home" class="hero"><div class="container hero-grid">
+  <div class="reveal">
+    <p class="eyebrow">Kuwait 🇰🇼</p>
+    <h1 data-i18n="hero_name"></h1><h2 data-i18n="hero_title"></h2><p class="lead" data-i18n="hero_intro"></p>
+    <div class="cta"><a href="#timeline" class="btn gold" data-i18n="cta_explore"></a><a href="#" class="btn" data-contact="whatsapp" target="_blank" rel="noopener" data-i18n="cta_wa"></a></div>
   </div>
+  <div class="hero-photo reveal"><div class="img-box round">👤</div></div>
+</div></section>
 
-  <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="معاينة الصورة">
-    <div class="lightbox-content">
-      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="إغلاق">&times;</button>
-      <img id="lightboxImg" src="" alt="" />
-      <p class="lightbox-caption" id="lightboxCaption"></p>
-    </div>
+<section class="stats"><div class="container grid3">
+  <div class="stat reveal"><b class="num" data-count="23" data-prefix="+">0</b><span data-i18n="st1"></span></div>
+  <div class="stat reveal"><b class="num" data-count="5">0</b><span data-i18n="st2"></span></div>
+  <div class="stat reveal"><b class="num" data-count="2">0</b><span data-i18n="st3"></span></div>
+</div></section>
+
+<section id="timeline" class="section"><div class="container">
+  <h2 class="title reveal" data-i18n="tl_title"></h2><p class="sub reveal" data-i18n="tl_sub"></p>
+  <div class="filters reveal">
+    <button class="chip active" data-filter="all" data-i18n="f_all"></button><button class="chip" data-filter="sales" data-i18n="f_sales"></button><button class="chip" data-filter="tech" data-i18n="f_tech"></button><button class="chip" data-filter="ops" data-i18n="f_ops"></button>
   </div>
+  <div class="timeline">
+    <article class="t-item reveal" data-cat="sales"><div class="t-dot"></div><div class="t-card"><div class="img-box">💡</div><span class="date">2003 – 2011</span><h3 data-i18n="t1_role"></h3><p class="place" data-i18n="t1_place"></p><p data-i18n="t1_desc"></p></div></article>
+    <article class="t-item reveal" data-cat="ops"><div class="t-dot"></div><div class="t-card"><div class="img-box">🛡️</div><span class="date">2011 – 2012</span><h3 data-i18n="t2_role"></h3><p class="place" data-i18n="t2_place"></p><p data-i18n="t2_desc"></p></div></article>
+    <article class="t-item reveal" data-cat="tech"><div class="t-dot"></div><div class="t-card"><div class="img-box">📹</div><span class="date">2012 – 2013</span><h3 data-i18n="t3_role"></h3><p class="place" data-i18n="t3_place"></p><p data-i18n="t3_desc"></p></div></article>
+    <article class="t-item reveal" data-cat="ops"><div class="t-dot"></div><div class="t-card"><div class="img-box">🏢</div><span class="date">2013 – 2025</span><h3 data-i18n="t4_role"></h3><p class="place" data-i18n="t4_place"></p><p data-i18n="t4_desc"></p></div></article>
+    <article class="t-item reveal" data-cat="sales"><div class="t-dot"></div><div class="t-card"><div class="img-box">✨</div><span class="date" data-i18n="t5_date"></span><h3 data-i18n="t5_role"></h3><p class="place" data-i18n="t5_place"></p><p data-i18n="t5_desc"></p></div></article>
+  </div>
+</div></section>
 
-  <script>
-    // إظهار الأيقونة البديلة تلقائياً عند تعذر تحميل أي صورة
-    document.querySelectorAll("img").forEach((img) => {
-      img.addEventListener("error", () => {
-        const parent = img.parentElement;
-        if (parent) {
-          parent.classList.add("is-broken");
-          parent.style.cursor = "default";
-        }
-      });
-    });
+<section id="education" class="section alt"><div class="container">
+  <h2 class="title reveal" data-i18n="edu_title"></h2>
+  <div class="grid2">
+    <div class="card reveal"><div class="icon">🎓</div><h3 data-i18n="dip_t"></h3><p data-i18n="dip_d"></p></div>
+    <div class="card reveal"><div class="icon">🏅</div><h3>Web Development Challenger Track</h3><p data-i18n="cert_prog"></p><p data-i18n="cert_org"></p>
+      <ul class="meta"><li><b data-i18n="cert_date_l"></b> <span data-i18n="cert_date"></span></li><li><b data-i18n="cert_id_l"></b> <code>MHN2X9G3</code></li></ul>
+      <div class="img-box" style="aspect-ratio:4/3">📜</div></div>
+  </div>
+</div></section>
 
-    // تشغيل نافذة التكبير (Lightbox) للصور المحملة فقط
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightboxImg");
-    const lightboxCaption = document.getElementById("lightboxCaption");
-    const lightboxClose = document.getElementById("lightboxClose");
+<section id="skills" class="section"><div class="container">
+  <h2 class="title reveal" data-i18n="sk_title"></h2>
+  <div class="grid3">
+    <div class="card reveal"><div class="icon">📈</div><h3 data-i18n="sk1_t"></h3><div class="badges"><span data-i18n="sk1_1"></span><span data-i18n="sk1_2"></span><span data-i18n="sk1_3"></span><span data-i18n="sk1_4"></span><span data-i18n="sk1_5"></span></div></div>
+    <div class="card reveal"><div class="icon">💻</div><h3 data-i18n="sk2_t"></h3><div class="badges"><span data-i18n="sk2_1"></span><span data-i18n="sk2_2"></span><span data-i18n="sk2_3"></span><span data-i18n="sk2_4"></span></div></div>
+    <div class="card reveal"><div class="icon">🤖</div><h3 data-i18n="sk3_t"></h3><p data-i18n="sk3_d"></p><div class="badges"><span>Google Gemini</span><span>ChatGPT</span><span>Claude</span><span>DeepSeek</span></div></div>
+  </div>
+</div></section>
 
-    document.querySelectorAll("[data-src]").forEach((box) => {
-      box.addEventListener("click", () => {
-        if (box.classList.contains("is-broken")) return;
-        const src = box.getAttribute("data-src");
-        const caption = box.getAttribute("data-caption") || "";
-        lightboxImg.src = src;
-        lightboxImg.alt = caption;
-        lightboxCaption.textContent = caption;
-        lightbox.classList.add("open");
-      });
-    });
+<section id="why" class="section alt"><div class="container">
+  <h2 class="title reveal" data-i18n="why_title"></h2>
+  <div class="grid4">
+    <div class="card mini reveal"><div class="icon">💡</div><h3 data-i18n="w1_t"></h3><p data-i18n="w1_d"></p></div>
+    <div class="card mini reveal"><div class="icon">🧾</div><h3 data-i18n="w2_t"></h3><p data-i18n="w2_d"></p></div>
+    <div class="card mini reveal"><div class="icon">⏱️</div><h3 data-i18n="w3_t"></h3><p data-i18n="w3_d"></p></div>
+    <div class="card mini reveal"><div class="icon">🚀</div><h3 data-i18n="w4_t"></h3><p data-i18n="w4_d"></p></div>
+  </div>
+</div></section>
 
-    function closeLightbox() {
-      lightbox.classList.remove("open");
-      lightboxImg.src = "";
-    }
+<section id="contact" class="section"><div class="container narrow">
+  <h2 class="title reveal" data-i18n="ct_title"></h2><p class="sub reveal" data-i18n="ct_sub"></p>
+  <div class="quick reveal">
+    <a class="chip" data-contact="phone" href="#">📞 <span data-i18n="c_call"></span></a>
+    <a class="chip" data-contact="whatsapp" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+    <a class="chip" data-contact="email" href="#">✉️ Email</a>
+    <a class="chip" data-contact="linkedin" href="#" target="_blank" rel="noopener">in LinkedIn</a>
+    <a class="chip" data-contact="github" href="#" target="_blank" rel="noopener">⌥ GitHub</a>
+  </div>
+  <div class="form reveal">
+    <input id="fName" type="text" data-i18n-ph="f_name"><textarea id="fMsg" rows="4" data-i18n-ph="f_msg"></textarea>
+    <div class="cta"><button type="button" class="btn gold" id="sendWa" data-i18n="send_wa"></button><button type="button" class="btn" id="sendMail" data-i18n="send_mail"></button></div>
+  </div>
+</div></section>
+</main>
+<footer class="footer"><p>© <span id="yr"></span> <span data-i18n="hero_name"></span> — <span data-i18n="footer"></span></p></footer>
 
-    lightboxClose.addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && lightbox.classList.contains("open")) {
-        closeLightbox();
-      }
-    });
-  </script>
+<script>
+/* ===== عدّل بيانات التواصل هنا فقط ===== */
+const CONTACT_CONFIG={phone:"+96500000000",whatsapp:"96500000000",email:"name@example.com",linkedin:"https://www.linkedin.com/in/your-profile",github:"https://github.com/your-username"};
+/* ======================================= */
+const I18N={
+ar:{nav_journey:"الرحلة",nav_edu:"التعليم",nav_skills:"المهارات",nav_why:"لماذا أنا؟",nav_contact:"تواصل",hero_name:"محمد عطية",
+hero_title:"أخصائي مبيعات الإضاءة الحديثة والأدوات الكهربائية | مشرف تشغيل وإدارة معارض وأنظمة POS & ERP | مطور ويب",
+hero_intro:"رحلة كفاح وتطور مستمر تمتد لأكثر من 23 عاماً؛ بدأت من قلب سوق الكهرباء في مصر، ومرت بإدارة الفروع والتشغيل وخدمة العملاء وأنظمة نقاط البيع والـ ERP، وصولاً إلى معارض الإضاءة الحديثة في دولة الكويت، مدعومة بشغف تقني في تطوير الويب والتصميم وأدوات الذكاء الاصطناعي.",
+cta_explore:"استكشف رحلتي المهنية",cta_wa:"تواصل عبر واتساب",
+st1:"سنة خبرة عملية",st2:"محطات مهنية متنوعة",st3:"خبرة مزدوجة: مبيعات وتشغيل وأنظمة POS/ERP + تقنية وذكاء اصطناعي",
+tl_title:"قصة الكفاح والخط الزمني",tl_sub:"من 2003 وحتى الآن – محطة بعد محطة",f_all:"الكل",f_sales:"المبيعات",f_tech:"التقنية",f_ops:"التشغيل والإدارة",
+t1_role:"بائع أدوات كهربائية وإضاءة حديثة",t1_place:"سوق الكهرباء بالعتبة – مصر",t1_desc:"التأسيس العملي القوي في عالم الأدوات الكهربائية وتجهيزات الإضاءة، فهم المواصفات الفنية للمنتجات، بناء علاقات طويلة مع العملاء والتجار، وإتقان مهارات البيع المباشر والإقناع.",
+t2_role:"مشرف أمن",t2_place:"شركة الإنماء العقارية",t2_desc:"الإشراف الميداني، تنظيم ورديات العمل، تطبيق معايير الانضباط والأمان، وإدارة المواقف الطارئة باحترافية ومسؤولية.",
+t3_role:"فني مساعد كاميرات مراقبة وأنظمة أمنية",t3_place:"شركة برنس فلس لكاميرات المراقبة",t3_desc:"اكتساب خبرة فنية وتقنية ميدانية في تركيب وتمديد وصيانة أنظمة كاميرات المراقبة (CCTV) وفهم التوصيلات والحلول التقنية.",
+t4_role:"مسؤول فرع ومشرف تشغيل (تدرج شامل)",t4_place:"شركة مطاعم الفخار",t4_desc:"رحلة تدرج متكاملة شملت العمل كـ (كاشير، سائق/حركة، كول سنتر، سوبرفايزر، وصولاً إلى مسؤول فرع)؛ إتقان إدارة نقاط البيع (POS) وأنظمة التشغيل والـ ERP، قيادة فرق العمل، ضبط الجودة وسرعة الخدمة، ومتابعة العمليات اليومية وحل مشكلات العملاء.",
+t5_date:"2026 – حتى الآن",t5_role:"بائع معرض إضاءة حديثة",t5_place:"شركة فينيسيا للإضاءة الحديثة – دولة الكويت",t5_desc:"العودة القوية للتخصص الأساسي في سوق الإضاءة الحديثة والنجف بالكويت؛ تقديم استشارات فنية وجمالية للعملاء، عرض المنتجات باحترافية، وتحقيق أهداف المبيعات داخل المعرض.",
+edu_title:"التعليم والشهادات المعتمدة",dip_t:"دبلوم فني صناعي (تخصص كهرباء)",dip_d:"خلفية هندسية وفنية تدعم العمل في مجال الكهرباء والإضاءة.",
+cert_prog:"مسار تحدي تطوير الويب",cert_org:"مبادرة مستقبلنا رقمي (Egypt FWD) – برعاية وزارة الاتصالات وتكنولوجيا المعلومات المصرية، وبالشراكة مع ITIDA و Udacity",cert_date_l:"تاريخ الإتمام:",cert_date:"نوفمبر 2021",cert_id_l:"رمز التحقق:",
+sk_title:"منظومة المهارات المتكاملة",sk1_t:"المهارات البيعية والتشغيلية والأنظمة الإدارية",sk1_1:"مبيعات الإضاءة الحديثة والأدوات الكهربائية",sk1_2:"إدارة المعارض والفروع وقيادة فرق العمل",sk1_3:"خدمة العملاء، الكول سنتر، وإقناع العملاء",sk1_4:"أنظمة POS و ERP: الفواتير والمبيعات والمخزون والعمليات اليومية",sk1_5:"التمديدات الفنية وأنظمة كاميرات المراقبة",
+sk2_t:"الكمبيوتر والبرمجة وتصميم الجرافيك",sk2_1:"HTML5 · CSS3 · JavaScript (ES6+)",sk2_2:"تصميم الجرافيك والمحتوى المرئي السريع بـ Canva",sk2_3:"بناء المواقع المتجاوبة والنشر عبر GitHub Pages",sk2_4:"التعامل الاحترافي مع أنظمة التشغيل وبرامج المبيعات والحسابات",
+sk3_t:"أدوات الذكاء الاصطناعي",sk3_d:"توظيف الذكاء الاصطناعي في التسويق، تحليل البيانات، كتابة المحتوى، وبناء الحلول الرقمية:",
+why_title:"لماذا محمد عطية؟",w1_t:"خبرة ميدانية",w1_d:"أكثر من 23 عاماً في الإضاءة والكهرباء.",w2_t:"إجادة POS وERP",w2_d:"فواتير ومبيعات ومخزون وعمليات يومية بدقة.",w3_t:"انضباط إداري وتشغيلي",w3_d:"قيادة فرق وضبط جودة وسرعة خدمة.",w4_t:"ويب وتصميم وذكاء اصطناعي",w4_d:"مهارات رقمية تضيف قيمة حقيقية للعمل.",
+ct_title:"التواصل السريع",ct_sub:"يسعدني تواصلك – دولة الكويت",c_call:"اتصال",f_name:"الاسم",f_msg:"رسالتك...",send_wa:"إرسال عبر واتساب",send_mail:"إرسال عبر البريد",footer:"جميع الحقوق محفوظة",msg_hello:"مرحباً محمد، أنا"},
+en:{nav_journey:"Journey",nav_edu:"Education",nav_skills:"Skills",nav_why:"Why Me",nav_contact:"Contact",hero_name:"Mohammed Atiaa",
+hero_title:"Modern Lighting & Electrical Sales Specialist | Operations & Showroom Supervisor, POS & ERP | Web Developer",
+hero_intro:"A journey of struggle and continuous growth spanning over 23 years: from the heart of Egypt’s electrical market, through branch management, operations, customer service and POS/ERP systems, to modern lighting showrooms in Kuwait — backed by a passion for web development, design and AI tools.",
+cta_explore:"Explore My Journey",cta_wa:"Contact via WhatsApp",
+st1:"Years of hands-on experience",st2:"Diverse career stations",st3:"Dual expertise: Sales, Operations & POS/ERP + Tech & AI",
+tl_title:"My Story & Career Timeline",tl_sub:"From 2003 until today – station by station",f_all:"All",f_sales:"Sales",f_tech:"Tech",f_ops:"Operations & Management",
+t1_role:"Electrical Tools & Modern Lighting Salesman",t1_place:"Electricity Market, Ataba – Egypt",t1_desc:"Built a strong practical foundation in electrical tools and lighting fixtures, mastered product specifications, built long-term relationships with customers and traders, and sharpened direct-selling and persuasion skills.",
+t2_role:"Security Supervisor",t2_place:"Al-Inma Real Estate Company",t2_desc:"Field supervision, shift scheduling, enforcing discipline and safety standards, and handling emergencies with professionalism and responsibility.",
+t3_role:"Assistant Technician – CCTV & Security Systems",t3_place:"Prince Plus CCTV Company",t3_desc:"Gained hands-on technical experience installing, wiring and maintaining CCTV systems, and understanding connections and technical solutions.",
+t4_role:"Branch Manager & Operations Supervisor (Full Progression)",t4_place:"Al-Fakhar Restaurants Company",t4_desc:"A complete growth path: cashier, driver/logistics, call center, supervisor, up to branch manager; mastered POS, operating systems and ERP, led teams, ensured quality and service speed, followed daily operations and resolved customer issues.",
+t5_date:"2026 – Present",t5_role:"Modern Lighting Showroom Salesman",t5_place:"Venezia Modern Lighting – Kuwait",t5_desc:"A strong return to my core specialty in modern lighting and chandeliers in Kuwait; providing technical and aesthetic consultation, presenting products professionally, and achieving showroom sales targets.",
+edu_title:"Education & Certifications",dip_t:"Industrial Technical Diploma (Electrical)",dip_d:"An engineering and technical background supporting work in electrical and lighting fields.",
+cert_prog:"Web Development Challenger Track",cert_org:"Egypt FWD (Our Digital Future) Initiative – sponsored by Egypt’s Ministry of Communications and Information Technology, in partnership with ITIDA and Udacity",cert_date_l:"Completed:",cert_date:"November 2021",cert_id_l:"Credential ID:",
+sk_title:"Integrated Skills Matrix",sk1_t:"Sales, Operations & Management Systems",sk1_1:"Modern lighting & electrical tools sales",sk1_2:"Showroom/branch management & team leadership",sk1_3:"Customer service, call center & persuasion",sk1_4:"POS & ERP: invoicing, sales, inventory & daily operations",sk1_5:"Technical wiring & CCTV systems",
+sk2_t:"Web, Design & Tech",sk2_1:"HTML5 · CSS3 · JavaScript (ES6+)",sk2_2:"Graphic design & quick visual content with Canva",sk2_3:"Responsive websites & GitHub Pages deployment",sk2_4:"Professional use of operating systems and sales/accounting software",
+sk3_t:"AI Tools Proficiency",sk3_d:"Using AI for marketing, data analysis, content writing and building digital solutions:",
+why_title:"Why Mohammed Atiaa?",w1_t:"Field Expertise",w1_d:"23+ years in lighting and electrical.",w2_t:"POS & ERP Mastery",w2_d:"Invoices, sales, inventory and daily operations, accurately.",w3_t:"Managerial Discipline",w3_d:"Team leadership, quality control and fast service.",w4_t:"Web, Design & AI",w4_d:"Digital skills that add real value to the business.",
+ct_title:"Quick Contact",ct_sub:"Happy to hear from you – Kuwait",c_call:"Call",f_name:"Name",f_msg:"Your message...",send_wa:"Send via WhatsApp",send_mail:"Send via Email",footer:"All rights reserved",msg_hello:"Hello Mohammed, I’m"}};
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lang="ar";try{lang=localStorage.getItem("lang")||"ar"}catch(e){}
+function applyLang(l){lang=l;const d=I18N[l],h=document.documentElement;h.lang=l;h.dir=l==="ar"?"rtl":"ltr";
+$$("[data-i18n]").forEach(e=>{if(d[e.dataset.i18n])e.textContent=d[e.dataset.i18n]});
+$$("[data-i18n-ph]").forEach(e=>e.placeholder=d[e.dataset.i18nPh]);
+$("#langBtn").textContent=l==="ar"?"EN":"AR";
+document.title=l==="ar"?"محمد عطية | Mohammed Atiaa":"Mohammed Atiaa | محمد عطية";
+try{localStorage.setItem("lang",l)}catch(e){}}
+$("#langBtn").onclick=()=>applyLang(lang==="ar"?"en":"ar");
+const c=CONTACT_CONFIG,map={phone:"tel:"+c.phone,whatsapp:"https://wa.me/"+c.whatsapp,email:"mailto:"+c.email,linkedin:c.linkedin,github:c.github};
+$$("[data-contact]").forEach(a=>a.href=map[a.dataset.contact]||"#");
+const msg=()=>{const n=$("#fName").value.trim();return(n?`${I18N[lang].msg_hello} ${n}\n`:"")+$("#fMsg").value.trim()};
+$("#sendWa").onclick=()=>window.open(`https://wa.me/${c.whatsapp}?text=${encodeURIComponent(msg())}`,"_blank","noopener");
+$("#sendMail").onclick=()=>{location.href=`mailto:${c.email}?subject=${encodeURIComponent("Portfolio – "+($("#fName").value.trim()||"Contact"))}&body=${encodeURIComponent(msg())}`};
+$("#menuBtn").onclick=()=>$("#links").classList.toggle("open");
+$$("#links a").forEach(a=>a.onclick=()=>$("#links").classList.remove("open"));
+$("#yr").textContent=new Date().getFullYear();
+const bar=$("#progress");
+addEventListener("scroll",()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+"%"},{passive:true});
+function counter(el){const t=+el.dataset.count,p=el.dataset.prefix||"";if(reduced){el.textContent=p+t;return}
+const t0=performance.now();(function k(n){const x=Math.min((n-t0)/1600,1);el.textContent=p+Math.round(t*(1-Math.pow(1-x,3)));if(x<1)requestAnimationFrame(k)})(t0)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");$$(".num",e.target).forEach(counter);io.unobserve(e.target)}),{threshold:.15});
+$$(".reveal").forEach(e=>io.observe(e));
+$$(".filters .chip").forEach(b=>b.onclick=()=>{$$(".filters .chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");const f=b.dataset.filter;$$(".t-item").forEach(i=>i.classList.toggle("hide",f!=="all"&&i.dataset.cat!==f))});
+applyLang(lang);
+</script>
 </body>
 </html>
